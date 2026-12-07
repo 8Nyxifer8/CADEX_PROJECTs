@@ -12,7 +12,6 @@
 const double PI = 3.14159265358979323846;
 
 int main() {
-
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_real_distribution<> disRadius(1.0, 10.0); 
@@ -32,6 +31,7 @@ int main() {
         }
     }
 
+    // Вывод при t = PI/4
     std::cout << "--- Points and Derivatives at t = PI/4 ---\n";
     double t = PI / 4.0;
     for (const auto& curve : curves) {
@@ -40,6 +40,7 @@ int main() {
         std::cout << "Point: (" << p.x << ", " << p.y << ", " << p.z << ") | "
                   << "Derivative: (" << d.x << ", " << d.y << ", " << d.z << ")\n";
     }
+
 
     std::vector<std::shared_ptr<Circle>> circles;
     for (const auto& curve : curves) {
@@ -68,4 +69,3 @@ int main() {
 
     return 0;
 }
-
